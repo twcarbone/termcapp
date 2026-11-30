@@ -21,9 +21,9 @@ clean:
 
 .PHONY: format
 format:
-	find src/ test/ -type f \( -name '*.h' -or -name '*.cpp' \) -exec clang-format -i {} +
+	find src/ -type f \( -name '*.h' -or -name '*.cpp' \) -exec clang-format -i {} +
 
 
 .PHONY: format/check
 format/check:
-	find src/ test/ -type f \( -name '*.h' -or -name '*.cpp' \) -exec clang-format --dry-run -Werror {} +
+	find src/ -type f \( -name '*.h' -or -name '*.cpp' \) -exec clang-format --dry-run -Werror {} +

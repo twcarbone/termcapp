@@ -12,16 +12,28 @@ Window::Window() :
 {
 }
 
+Window::~Window()
+{
+    delwin(m_pWINDOW);
+}
+
 Window::Window(Window* apParent, const BBox& acBbox) :
     m_pParent { apParent },
     m_cBBox { acBbox }
 {
+    m_pParent->m_lChildren.push_back(this);
     m_pWINDOW = derwin(m_pParent->m_pWINDOW, m_cBBox.h, m_cBBox.w, m_cBBox.y, m_cBBox.x);
 }
 
 const BBox& Window::bbox() const
 {
     return m_cBBox;
+}
+
+void Window::writeln(const std::string& asText, size_t anY, size_t anX)
+{
+    mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
+    wrefresh(m_pWINDOW);
 }
 
 // ******************************************************************************************
@@ -36,12 +48,24 @@ Root::Root() :
     m_cBBox.x = 0;
     m_cBBox.y = 0;
 
-    mvwprintw(m_pWINDOW, 0, 0, "Hello, ncurses");
+    cbreak();
+    noecho();
+    keypad(m_pWINDOW, true);
+    curs_set(0);
     refresh();
-    getch();
 }
 
 Root::~Root()
 {
+    for (Window* pChild : m_lChildren)
+    {
+        delete pChild;
+    }
+
     endwin();
+}
+
+int Root::getkey() const
+{
+    return getch();
 }

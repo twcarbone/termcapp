@@ -3,6 +3,9 @@
 
 #include <ncurses.h>
 
+#include <string>
+#include <vector>
+
 struct BBox
 {
     int h = 0;
@@ -15,11 +18,16 @@ class Window
 {
 public:
     Window(Window* parent, const BBox& box);
+    ~Window();
 
     const BBox& bbox() const;
 
+    void writeln(const std::string& text, size_t y, size_t x);
+
 protected:
     Window();
+
+    std::vector<Window*> m_lChildren;
 
     WINDOW* m_pWINDOW;
     Window* m_pParent;
@@ -31,6 +39,8 @@ class Root : public Window
 public:
     Root();
     ~Root();
+
+    int getkey() const;
 };
 
 #endif  // WINDOW_H
