@@ -23,14 +23,10 @@ Window::Window(Window* apParent, const BBox& acBbox) :
     m_pParent { apParent },
     m_cBBox { acBbox }
 {
-    if (acBbox.maxx() > m_pParent->m_cBBox.w)
+    if (acBbox.maxx() > m_pParent->m_cBBox.w || acBbox.maxy() > m_pParent->m_cBBox.h)
     {
-        throw std::logic_error("child window width (" + std::to_string(acBbox.w) + ") exceeds parent");
-    }
-
-    if (acBbox.maxy() > m_pParent->m_cBBox.h)
-    {
-        throw std::logic_error("child window height (" + std::to_string(acBbox.h) + ") exceeds parent");
+        throw std::logic_error("child window " + acBbox.repr() + " exceeds parent "
+                               + m_pParent->m_cBBox.repr());
     }
 
     m_pParent->m_lChildren.push_back(this);

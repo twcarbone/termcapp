@@ -3,6 +3,7 @@
 
 #include <ncurses.h>
 
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -21,6 +22,13 @@ struct BBox
     int maxy() const
     {
         return y + h;
+    }
+
+    std::string repr() const
+    {
+        std::stringstream ss;
+        ss << "<BBox h=" << h << " w=" << w << " y=" << y << " x=" << x << ">";
+        return ss.str();
     }
 };
 
