@@ -1,6 +1,8 @@
+#include <iostream>
+
 #include "window.h"
 
-int main()
+void run()
 {
     Root* pRoot = new Root();
 
@@ -30,6 +32,20 @@ int main()
     }
 
     delete pRoot;
+}
+
+int main()
+{
+    try
+    {
+        run();
+    }
+    catch (const std::logic_error& e)
+    {
+        endwin();
+        std::cerr << e.what() << std::endl;
+        return 1;
+    }
 
     return 0;
 }

@@ -1,5 +1,7 @@
 #include <ncurses.h>
 
+#include <stdexcept>
+
 #include "window.h"
 
 // ******************************************************************************************
@@ -32,6 +34,12 @@ const BBox& Window::bbox() const
 
 void Window::writeln(const std::string& asText, size_t anY, size_t anX, int anAttr)
 {
+    if (asText.size() > static_cast<size_t>(m_cBBox.w))
+    {
+        throw std::logic_error("Window::writeln(): text len (" + std::to_string(asText.size())
+                               + ") exceeds window width (" + std::to_string(m_cBBox.w) + ")");
+    }
+
     wattrset(m_pWINDOW, anAttr);
     mvwinsstr(m_pWINDOW, anY, anX, std::string(m_cBBox.w, ' ').c_str());
     mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
