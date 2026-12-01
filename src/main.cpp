@@ -16,6 +16,10 @@ void run()
 
     pWin2->writeln("0123456789", 0, 0, A_UNDERLINE | A_BLINK);
 
+    Window* pWin3 = new Window(pRoot, { 5, 50, 10, 10 });
+    Window* pWin4 = new Window(pWin3, { 1, 40, 2, 10 });
+    pWin4->writeln("Window 4 is derived from window 3", 0, 0);
+
     pRoot->refresh();
 
     bool bRunning = true;

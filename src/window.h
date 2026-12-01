@@ -12,6 +12,16 @@ struct BBox
     int w = 0;
     int y = 0;
     int x = 0;
+
+    int maxx() const
+    {
+        return x + w;
+    }
+
+    int maxy() const
+    {
+        return y + h;
+    }
 };
 
 class Window
