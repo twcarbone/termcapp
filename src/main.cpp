@@ -20,6 +20,11 @@ void run()
     Window* pWin4 = new Window(pWin3, { 1, 40, 2, 10 });
     pWin4->writeln("Window 4 is derived from window 3", 0, 0);
 
+    Row* pRow = new Row(pRoot, { 1, 30, 6, 1 }, { 10, 10, 10 });
+    pRow->writeln(0, "|01234567|", 0, 0, A_ITALIC);
+    pRow->writeln(1, "|01234567|", 0, 0, A_REVERSE);
+    pRow->writeln(2, "|01234567|", 0, 0, A_BOLD | A_UNDERLINE);
+
     pRoot->refresh();
 
     bool bRunning = true;

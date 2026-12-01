@@ -66,4 +66,13 @@ public:
     int getkey() const;
 };
 
+class Row : public Window
+{
+public:
+    Row(Window* parent, const BBox& bbox, std::vector<int> cols);
+    ~Row();
+
+    void writeln(size_t idx, const std::string& text, size_t y, size_t x, int attr = 0);
+};
+
 #endif  // WINDOW_H

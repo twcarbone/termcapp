@@ -100,3 +100,28 @@ int Root::getkey() const
 {
     return getch();
 }
+
+// ******************************************************************************************
+// Row
+
+Row::Row(Window* apParent, const BBox& acBbox, std::vector<int> alColWidths) :
+    Window(apParent, acBbox)
+{
+    int maxx = 0;
+    for (int lnWidth : alColWidths)
+    {
+        [[maybe_unused]] Window* pWindow = new Window(this, { 1, lnWidth, 0, maxx });
+        maxx += lnWidth;
+    }
+}
+
+void Row::writeln(size_t anIdx, const std::string& asText, size_t anY, size_t anX, int anAttr)
+{
+    if (anIdx > m_lChildren.size() - 1)
+    {
+        throw std::logic_error("Row::writeln(): attempt to access idx " + std::to_string(anIdx)
+                               + " that exceeds child size (" + std::to_string(m_lChildren.size()) + ")");
+    }
+
+    m_lChildren.at(anIdx)->writeln(asText, anY, anX, anAttr);
+}
