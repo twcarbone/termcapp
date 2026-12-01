@@ -123,5 +123,29 @@ void Row::writeln(size_t anIdx, const std::string& asText, size_t anY, size_t an
                                + " that exceeds child size (" + std::to_string(m_lChildren.size()) + ")");
     }
 
-    m_lChildren.at(anIdx)->writeln(asText, anY, anX, anAttr);
+    m_lChildren[anIdx]->writeln(asText, anY, anX, anAttr);
+}
+
+// ******************************************************************************************
+// Grid
+
+Grid::Grid(Window* apParent, const BBox& acBbox, int alRows, std::vector<int> alColWidths) :
+    Window(apParent, acBbox)
+{
+    for (int i = 0; i < alRows; i++)
+    {
+        [[maybe_unused]] Window* pWin = new Row(this, { 1, acBbox.w, i, 0 }, alColWidths);
+    }
+}
+
+void Grid::writeln(size_t anRow, size_t anCol, const std::string& asText, int anAttr, size_t anY, size_t anX)
+{
+    if (anRow > m_lChildren.size() - 1)
+    {
+        throw std::logic_error("Grid::writeln(): attempt to access row " + std::to_string(anRow)
+                               + " that exceeds child size (" + std::to_string(m_lChildren.size()) + ")");
+    }
+
+    Row* pRow = static_cast<Row*>(m_lChildren[anRow]);
+    pRow->writeln(anCol, asText, anY, anX, anAttr);
 }

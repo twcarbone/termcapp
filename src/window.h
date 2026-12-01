@@ -75,4 +75,13 @@ public:
     void writeln(size_t idx, const std::string& text, size_t y, size_t x, int attr = 0);
 };
 
+class Grid : public Window
+{
+public:
+    Grid(Window*, const BBox& bbox, int rows, std::vector<int> cols);
+    ~Grid();
+
+    void writeln(size_t row, size_t col, const std::string& text, int attr = 0, size_t y = 0, size_t x = 0);
+};
+
 #endif  // WINDOW_H

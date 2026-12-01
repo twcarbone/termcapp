@@ -25,6 +25,11 @@ void run()
     pRow->writeln(1, "|01234567|", 0, 0, A_REVERSE);
     pRow->writeln(2, "|01234567|", 0, 0, A_BOLD | A_UNDERLINE);
 
+    Grid* pGrid = new Grid(pRoot, { 3, 9, 16, 0 }, 3, { 3, 3, 3 });
+    pGrid->writeln(0, 0, "0,0");
+    pGrid->writeln(1, 1, "1,1");
+    pGrid->writeln(2, 2, "2,2");
+
     pRoot->refresh();
 
     bool bRunning = true;
