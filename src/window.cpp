@@ -47,13 +47,18 @@ void Window::writeln(const std::string& asText, size_t anY, size_t anX, int anAt
 
 void Window::refresh()
 {
+    do_refresh();
+    doupdate();
+}
+
+void Window::do_refresh()
+{
+    wnoutrefresh(m_pWINDOW);
+
     for (Window* pChild : m_lChildren)
     {
-        wnoutrefresh(pChild->m_pWINDOW);
+        pChild->do_refresh();
     }
-
-    wnoutrefresh(m_pWINDOW);
-    doupdate();
 }
 
 // ******************************************************************************************

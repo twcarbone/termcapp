@@ -34,6 +34,9 @@ protected:
     WINDOW* m_pWINDOW;
     Window* m_pParent;
     BBox m_cBBox;
+
+private:
+    void do_refresh();
 };
 
 class Root : public Window
