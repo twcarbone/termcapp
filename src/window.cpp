@@ -30,10 +30,22 @@ const BBox& Window::bbox() const
     return m_cBBox;
 }
 
-void Window::writeln(const std::string& asText, size_t anY, size_t anX)
+void Window::writeln(const std::string& asText, size_t anY, size_t anX, int anAttr)
 {
+    wattrset(m_pWINDOW, anAttr);
+    mvwinsstr(m_pWINDOW, anY, anX, std::string(m_cBBox.w, ' ').c_str());
     mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
-    wrefresh(m_pWINDOW);
+}
+
+void Window::refresh()
+{
+    for (Window* pChild : m_lChildren)
+    {
+        wnoutrefresh(pChild->m_pWINDOW);
+    }
+
+    wnoutrefresh(m_pWINDOW);
+    doupdate();
 }
 
 // ******************************************************************************************

@@ -22,7 +22,9 @@ public:
 
     const BBox& bbox() const;
 
-    void writeln(const std::string& text, size_t y, size_t x);
+    void refresh();
+
+    void writeln(const std::string& text, size_t y, size_t x, int attr = 0);
 
 protected:
     Window();
