@@ -15,7 +15,7 @@ add_executable(
 target_link_libraries(
     unittests
     GTest::gtest_main
-    cppcurses
+    termcapp
 )
 
 include(GoogleTest)
