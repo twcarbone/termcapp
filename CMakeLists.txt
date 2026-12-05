@@ -22,3 +22,9 @@ endif()
 
 add_subdirectory(src)
 add_subdirectory(test)
+
+option(TERMCAPP_BUILD_EXAMPLES "Build termcapp programs" ${PROJECT_IS_TOP_LEVEL})
+
+if(TERMCAPP_BUILD_EXAMPLES)
+  add_subdirectory(examples)
+endif()
