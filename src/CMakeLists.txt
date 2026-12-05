@@ -11,6 +11,7 @@ add_library(
     cppcurses
     STATIC
     window.cpp
+    util.cpp
 )
 
 add_executable(

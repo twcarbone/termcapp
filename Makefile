@@ -14,6 +14,11 @@ build:
 	cmake --build $(BUILD_DIR)
 
 
+.PHONY: test
+test: build
+	ctest --output-on-failure --test-dir build/test
+
+
 .PHONY: clean
 clean:
 	rm -rf build/
