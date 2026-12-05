@@ -38,11 +38,11 @@ const BBox& Window::bbox() const
     return m_cBBox;
 }
 
-void Window::writeln(const std::string& asText, size_t anY, size_t anX, int anAttr)
+void Window::put(const std::string& asText, size_t anY, size_t anX, int anAttr)
 {
     if (asText.size() > static_cast<size_t>(m_cBBox.w))
     {
-        throw std::logic_error("Window::writeln(): text len (" + std::to_string(asText.size())
+        throw std::logic_error("Window::put(): text len (" + std::to_string(asText.size())
                                + ") exceeds window width (" + std::to_string(m_cBBox.w) + ")");
     }
 
@@ -115,15 +115,15 @@ Row::Row(Window* apParent, const BBox& acBbox, std::vector<int> alColWidths) :
     }
 }
 
-void Row::writeln(size_t anIdx, const std::string& asText, size_t anY, size_t anX, int anAttr)
+void Row::put(size_t anIdx, const std::string& asText, size_t anY, size_t anX, int anAttr)
 {
     if (anIdx > m_lChildren.size() - 1)
     {
-        throw std::logic_error("Row::writeln(): attempt to access idx " + std::to_string(anIdx)
-                               + " that exceeds child size (" + std::to_string(m_lChildren.size()) + ")");
+        throw std::logic_error("Row::put(): attempt to access cell index " + std::to_string(anIdx)
+                               + " that exceeds size (" + std::to_string(m_lChildren.size()) + ")");
     }
 
-    m_lChildren[anIdx]->writeln(asText, anY, anX, anAttr);
+    m_lChildren[anIdx]->put(asText, anY, anX, anAttr);
 }
 
 // ******************************************************************************************
@@ -138,14 +138,14 @@ Grid::Grid(Window* apParent, const BBox& acBbox, int alRows, std::vector<int> al
     }
 }
 
-void Grid::writeln(size_t anRow, size_t anCol, const std::string& asText, int anAttr, size_t anY, size_t anX)
+void Grid::put(size_t anRow, size_t anCol, const std::string& asText, int anAttr, size_t anY, size_t anX)
 {
     if (anRow > m_lChildren.size() - 1)
     {
-        throw std::logic_error("Grid::writeln(): attempt to access row " + std::to_string(anRow)
-                               + " that exceeds child size (" + std::to_string(m_lChildren.size()) + ")");
+        throw std::logic_error("Grid::put(): attempt to access row index " + std::to_string(anRow)
+                               + " that exceeds size (" + std::to_string(m_lChildren.size()) + ")");
     }
 
     Row* pRow = static_cast<Row*>(m_lChildren[anRow]);
-    pRow->writeln(anCol, asText, anY, anX, anAttr);
+    pRow->put(anCol, asText, anY, anX, anAttr);
 }
