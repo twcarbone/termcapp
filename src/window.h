@@ -69,7 +69,7 @@ class Row : public Window
 {
 public:
     Row(Window* parent, const BBox& bbox, std::vector<int> cols);
-    ~Row();
+    virtual ~Row() = default;
 
     void put(size_t idx, const std::string& text, size_t y, size_t x);
 };
@@ -78,7 +78,7 @@ class Grid : public Window
 {
 public:
     Grid(Window*, const BBox& bbox, int rows, std::vector<int> cols);
-    ~Grid();
+    virtual ~Grid() = default;
 
     void put(size_t row, size_t col, const std::string& text, size_t y = 0, size_t x = 0);
 };

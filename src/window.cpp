@@ -87,11 +87,6 @@ Root::Root() :
 
 Root::~Root()
 {
-    for (Window* pChild : m_lChildren)
-    {
-        delete pChild;
-    }
-
     endwin();
 }
 
