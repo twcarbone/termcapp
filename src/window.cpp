@@ -38,7 +38,7 @@ const BBox& Window::bbox() const
     return m_cBBox;
 }
 
-void Window::put(const std::string& asText, size_t anY, size_t anX, int anAttr)
+void Window::put(const std::string& asText, size_t anY, size_t anX)
 {
     if (asText.size() > static_cast<size_t>(m_cBBox.w))
     {
@@ -46,7 +46,6 @@ void Window::put(const std::string& asText, size_t anY, size_t anX, int anAttr)
                                + ") exceeds window width (" + std::to_string(m_cBBox.w) + ")");
     }
 
-    wattrset(m_pWINDOW, anAttr);
     mvwinsstr(m_pWINDOW, anY, anX, std::string(m_cBBox.w, ' ').c_str());
     mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
 }
@@ -115,7 +114,7 @@ Row::Row(Window* apParent, const BBox& acBbox, std::vector<int> alColWidths) :
     }
 }
 
-void Row::put(size_t anIdx, const std::string& asText, size_t anY, size_t anX, int anAttr)
+void Row::put(size_t anIdx, const std::string& asText, size_t anY, size_t anX)
 {
     if (anIdx > m_lChildren.size() - 1)
     {
@@ -123,7 +122,7 @@ void Row::put(size_t anIdx, const std::string& asText, size_t anY, size_t anX, i
                                + " that exceeds size (" + std::to_string(m_lChildren.size()) + ")");
     }
 
-    m_lChildren[anIdx]->put(asText, anY, anX, anAttr);
+    m_lChildren[anIdx]->put(asText, anY, anX);
 }
 
 // ******************************************************************************************
@@ -138,7 +137,7 @@ Grid::Grid(Window* apParent, const BBox& acBbox, int alRows, std::vector<int> al
     }
 }
 
-void Grid::put(size_t anRow, size_t anCol, const std::string& asText, int anAttr, size_t anY, size_t anX)
+void Grid::put(size_t anRow, size_t anCol, const std::string& asText, size_t anY, size_t anX)
 {
     if (anRow > m_lChildren.size() - 1)
     {
@@ -147,5 +146,5 @@ void Grid::put(size_t anRow, size_t anCol, const std::string& asText, int anAttr
     }
 
     Row* pRow = static_cast<Row*>(m_lChildren[anRow]);
-    pRow->put(anCol, asText, anY, anX, anAttr);
+    pRow->put(anCol, asText, anY, anX);
 }
