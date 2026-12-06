@@ -14,13 +14,6 @@ add_library(
     util.cpp
 )
 
-add_executable(
-    main
-    main.cpp
-)
-
 target_include_directories(termcapp PUBLIC ${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/src)
 target_include_directories(termcapp PRIVATE ${CURSES_INCLUDE_DIRS})
 target_link_libraries(termcapp PRIVATE ${CURSES_LIBRARIES})
-
-target_link_libraries(main PUBLIC termcapp)
