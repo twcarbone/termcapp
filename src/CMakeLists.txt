@@ -10,6 +10,7 @@ add_compile_options(
 add_library(
     termcapp
     STATIC
+    style.cpp
     window.cpp
     util.cpp
 )
