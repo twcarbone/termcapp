@@ -49,6 +49,11 @@ public:
 
     void put(const std::string& text, size_t y = 0, size_t x = 0);
 
+    /**
+     *  STYLING
+     *
+     *      set_style       Set this window's style. Applies to existing and future cells.
+     */
     void set_style(Style style);
 
 protected:

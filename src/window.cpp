@@ -52,10 +52,13 @@ void Window::put(const std::string& asText, size_t anY, size_t anX)
 
 void Window::set_style(Style acStyle)
 {
+    // Note: wbkgd(...) turns off existing background attributes, then OR's the
+    // new background attributes into the current window.
+
     m_cStyle = acStyle;
 
     short lnColorPairId = root()->color_registry().get_color_pair(acStyle.pair);
-    wcolor_set(m_pWINDOW, lnColorPairId, nullptr);
+    wbkgd(m_pWINDOW, COLOR_PAIR(lnColorPairId));
 }
 
 void Window::refresh()
