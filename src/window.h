@@ -12,10 +12,10 @@
 
 struct BBox
 {
-    int h = 0;
-    int w = 0;
-    int y = 0;
-    int x = 0;
+    int h = 0;  // terminal rows
+    int w = 0;  // terminal columns
+    int y = 0;  // 0-based start row, measured from top of parent
+    int x = 0;  // 0-based start column, measured from left of parent
 
     int maxx() const
     {
