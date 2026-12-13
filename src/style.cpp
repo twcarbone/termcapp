@@ -8,6 +8,7 @@ Color::Color(unsigned char anRed, unsigned char anGreen, unsigned char anBlue) :
 }
 
 ColorPair::ColorPair() :
+    // TODO (gh-2): Default ColorPair should be ncurses-derived default, not white & black.
     ColorPair(TERMCAPP_WHITE, TERMCAPP_BLACK)
 {
 }

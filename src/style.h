@@ -81,8 +81,6 @@ struct Color
     }
 };
 
-// FIXME: Default color?
-
 static Color TERMCAPP_BLACK { 0, 0, 0 };
 static Color TERMCAPP_RED { 255, 0, 0 };
 static Color TERMCAPP_GREEN { 0, 255, 0 };
