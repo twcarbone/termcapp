@@ -2,6 +2,7 @@
 #define TERMCAPP_STYLE
 
 #include <cstdint>
+#include <type_traits>
 
 /**
  *
@@ -57,6 +58,12 @@ enum class Format : uint32_t
     DIM = 1 << 20,
     BOLD = 1 << 21,
 };
+
+constexpr Format operator|(Format lhs, Format rhs) noexcept
+{
+    using T = std::underlying_type_t<Format>;
+    return static_cast<Format>(static_cast<T>(lhs) | static_cast<T>(rhs));
+}
 
 enum class Align
 {
