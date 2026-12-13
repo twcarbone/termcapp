@@ -60,7 +60,7 @@ short ColorRegistry::find_or_create_color(Color acColor)
     const short g_intensity = (acColor.green * 1000) / 255;
     const short b_intensity = (acColor.blue * 1000) / 255;
 
-    // TODO: Select the "closest" color if the color can't be created.
+    // TODO (gh-3): Select the nearest color if the color can't be created.
 
     init_color(id, r_intensity, g_intensity, b_intensity);
 

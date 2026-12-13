@@ -76,8 +76,6 @@ struct Color
 {
     Color(unsigned char red, unsigned char green, unsigned char blue);
 
-    // FIXME: Color members should be int to allow bounds checking
-
     unsigned char red;
     unsigned char green;
     unsigned char blue;
