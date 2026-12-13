@@ -64,8 +64,8 @@ public:
      *  STYLING
      *
      *      set_style       Set this window's style. The color pair applies to all
-     *                      existing cells and future cell writes. The format applies
-     *                      only to future cell writes.
+     *                      existing cells and future cell writes. Format and align
+     *                      applies only to future cell writes.
      */
     void set_style(Style style);
 
