@@ -7,6 +7,9 @@
 #include <string>
 #include <vector>
 
+#include "color_registry.h"
+#include "style.h"
+
 struct BBox
 {
     int h = 0;
@@ -44,6 +47,9 @@ public:
 
     void refresh();
 
+    void put(const std::string& text, size_t y = 0, size_t x = 0);
+
+    void set_style(Style style);
 
 protected:
     Window();
@@ -54,6 +60,7 @@ protected:
 
     WINDOW* m_pWINDOW;
     Window* m_pParent;
+    Style m_cStyle;
     BBox m_cBBox;
 
 private:
@@ -67,6 +74,11 @@ public:
     ~Root();
 
     int getkey() const;
+
+    ColorRegistry& color_registry();
+
+private:
+    ColorRegistry m_cColorRegistry;
 };
 
 class Row : public Window

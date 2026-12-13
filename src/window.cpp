@@ -50,6 +50,14 @@ void Window::put(const std::string& asText, size_t anY, size_t anX)
     mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
 }
 
+void Window::set_style(Style acStyle)
+{
+    m_cStyle = acStyle;
+
+    short lnColorPairId = root()->color_registry().get_color_pair(acStyle.pair);
+    wcolor_set(m_pWINDOW, lnColorPairId, nullptr);
+}
+
 void Window::refresh()
 {
     do_refresh();
@@ -93,6 +101,10 @@ Root::Root() :
     keypad(m_pWINDOW, true);
     curs_set(0);
     refresh();
+
+    start_color();
+
+    // TODO: Check/warn if can_change_color() returns ERR.
 }
 
 Root::~Root()
@@ -103,6 +115,11 @@ Root::~Root()
 int Root::getkey() const
 {
     return getch();
+}
+
+ColorRegistry& Root::color_registry()
+{
+    return m_cColorRegistry;
 }
 
 // ******************************************************************************************
