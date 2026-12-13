@@ -32,6 +32,8 @@ struct BBox
     }
 };
 
+class Root;
+
 class Window
 {
 public:
@@ -45,6 +47,8 @@ public:
 
 protected:
     Window();
+
+    Root* root();
 
     std::vector<Window*> m_lChildren;
 

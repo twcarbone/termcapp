@@ -56,6 +56,16 @@ void Window::refresh()
     doupdate();
 }
 
+Root* Window::root()
+{
+    if (m_pParent != nullptr)
+    {
+        return m_pParent->root();
+    }
+
+    return static_cast<Root*>(this);
+}
+
 void Window::do_refresh()
 {
     wnoutrefresh(m_pWINDOW);
