@@ -46,19 +46,16 @@ void Window::put(const std::string& asText, size_t anY, size_t anX)
                                + ") exceeds window width (" + std::to_string(m_cBBox.w) + ")");
     }
 
-    mvwinsstr(m_pWINDOW, anY, anX, std::string(m_cBBox.w, ' ').c_str());
     mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
 }
 
 void Window::set_style(Style acStyle)
 {
-    // Note: wbkgd(...) turns off existing background attributes, then OR's the
-    // new background attributes into the current window.
-
     m_cStyle = acStyle;
 
     short lnColorPairId = root()->color_registry().get_color_pair(acStyle.pair);
     wbkgd(m_pWINDOW, COLOR_PAIR(lnColorPairId));
+    wattrset(m_pWINDOW, static_cast<uint32_t>(acStyle.format));
 }
 
 void Window::refresh()

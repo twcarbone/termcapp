@@ -45,14 +45,27 @@ public:
 
     const BBox& bbox() const;
 
+    /**
+     *  REFRESHING
+     *
+     *      refresh         Mark this window and all child windows (recursively) for
+     *                      refreshing, then perform one redraw operation.
+     */
     void refresh();
 
+    /**
+     *  WRITING TEXT
+     *
+     *      put             Write `text` at position `y` and `x` in this window.
+     */
     void put(const std::string& text, size_t y = 0, size_t x = 0);
 
     /**
      *  STYLING
      *
-     *      set_style       Set this window's style. Applies to existing and future cells.
+     *      set_style       Set this window's style. The color pair applies to all
+     *                      existing cells and future cell writes. The format applies
+     *                      only to future cell writes.
      */
     void set_style(Style style);
 

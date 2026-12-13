@@ -13,15 +13,11 @@
  *      attributes                      ^~~~~~~~~~~~~~~ character
  *                                      color pair
  *
- *                                ^ ^ ^
- *                                | | |
- *                                | | standout
- *                                | underline
- *                                reverse
+ *  BIT MASKS
  *
- *  NCURSES COLORS
+ *      A_ATTRIBUTES        11111111 11111111 11111111 00000000
  *
- *      using attr_t = uint32_t
+ *  COLORS
  *
  *      int init_color (short color, short red, short green, short blue)
  *
@@ -51,14 +47,15 @@
  *      extern int COLOR_PAIRS  Number of color pairs that the terminal supports.
  */
 
-enum class Format : uint8_t
+enum class Format : uint32_t
 {
     NONE = 0,
-    BOLD = 1 << 0,
-    UNDERLINE = 1 << 1,
-    REVERSE = 1 << 2,
-    ITALIC = 1 << 3,
-    BLINK = 1 << 4,
+    STANDOUT = 1 << 16,
+    UNDERLINE = 1 << 17,
+    REVERSE = 1 << 18,
+    BLINK = 1 << 19,
+    DIM = 1 << 20,
+    BOLD = 1 << 21,
 };
 
 enum class Align
