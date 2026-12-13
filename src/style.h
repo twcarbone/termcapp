@@ -113,6 +113,7 @@ struct Style
     explicit Style();
     Style(Format format);
     Style(ColorPair pair);
+    Style(Align align);
     Style(Format format, ColorPair pair, Align align = Align::LEFT);
 
     ColorPair pair;

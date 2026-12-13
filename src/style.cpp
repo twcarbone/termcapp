@@ -28,6 +28,11 @@ Style::Style(ColorPair acColorPair) :
 {
 }
 
+Style::Style(Align aeAlign) :
+    Style(Format::NONE, ColorPair {}, aeAlign)
+{
+}
+
 Style::Style(Format acFormat, ColorPair acPair, Align aeAlign) :
     pair { acPair },
     format { acFormat },
