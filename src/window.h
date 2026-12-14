@@ -7,12 +7,15 @@
 #include <string>
 #include <vector>
 
+#include "color_registry.h"
+#include "style.h"
+
 struct BBox
 {
-    int h = 0;
-    int w = 0;
-    int y = 0;
-    int x = 0;
+    int h = 0;  // terminal rows
+    int w = 0;  // terminal columns
+    int y = 0;  // 0-based start row, measured from top of parent
+    int x = 0;  // 0-based start column, measured from left of parent
 
     int maxx() const
     {
@@ -32,6 +35,8 @@ struct BBox
     }
 };
 
+class Root;
+
 class Window
 {
 public:
@@ -40,16 +45,42 @@ public:
 
     const BBox& bbox() const;
 
+    /**
+     *  REFRESHING
+     *
+     *      refresh         Mark this window and all child windows (recursively) for
+     *                      refreshing, then perform one redraw operation.
+     */
     void refresh();
 
+    /**
+     *  WRITING TEXT
+     *
+     *      put             Write `text` at position `y` and `x` in this window.
+     */
+    void put(int n, size_t y = 0, size_t x = 0);
+    void put(double n, size_t y = 0, size_t x = 0, const std::string& format = "%.6f");
+    void put(const std::string& text, size_t y = 0, size_t x = 0);
+
+    /**
+     *  STYLING
+     *
+     *      set_style       Set this window's style. The color pair applies to all
+     *                      existing cells and future cell writes. Format and align
+     *                      applies only to future cell writes.
+     */
+    void set_style(Style style);
 
 protected:
     Window();
+
+    Root* root();
 
     std::vector<Window*> m_lChildren;
 
     WINDOW* m_pWINDOW;
     Window* m_pParent;
+    Style m_cStyle;
     BBox m_cBBox;
 
 private:
@@ -63,6 +94,11 @@ public:
     ~Root();
 
     int getkey() const;
+
+    ColorRegistry& color_registry();
+
+private:
+    ColorRegistry m_cColorRegistry;
 };
 
 class Row : public Window

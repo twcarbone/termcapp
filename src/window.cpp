@@ -46,14 +46,67 @@ void Window::put(const std::string& asText, size_t anY, size_t anX)
                                + ") exceeds window width (" + std::to_string(m_cBBox.w) + ")");
     }
 
-    mvwinsstr(m_pWINDOW, anY, anX, std::string(m_cBBox.w, ' ').c_str());
-    mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
+    switch (m_cStyle.align)
+    {
+        case Align::CENTER:
+            // 0123456789
+            //    test      => start = (width - strlen) / 2
+            //                 3     = (10    - 4     ) / 2
+            //
+            // 0123456789
+            //   hello      => start = (width - strlen) / 2
+            //                 2     = (10    - 5     ) / 2
+            //
+            //                 Integer divide puts uneven padding on the right.
+            mvwinsstr(m_pWINDOW, anY, (m_cBBox.w - asText.size()) / 2, asText.c_str());
+            break;
+        case Align::RIGHT:
+            // 0123456789
+            //      hello   => start = width - strlen
+            //                 5     = 10    - 5
+            mvwinsstr(m_pWINDOW, anY, m_cBBox.w - asText.size(), asText.c_str());
+            break;
+        case Align::LEFT:
+        default:
+            mvwinsstr(m_pWINDOW, anY, anX, asText.c_str());
+    }
+}
+
+void Window::put(int anNum, size_t anY, size_t anX)
+{
+    put(std::to_string(anNum), anY, anX);
+}
+
+void Window::put(double anNum, size_t anY, size_t anX, const std::string& asFormat)
+{
+    char buffer[50];
+    snprintf(buffer, sizeof(buffer), asFormat.c_str(), anNum);
+    put(std::string { buffer }, anY, anX);
+}
+
+void Window::set_style(Style acStyle)
+{
+    m_cStyle = acStyle;
+
+    short lnColorPairId = root()->color_registry().get_color_pair(acStyle.pair);
+    wbkgd(m_pWINDOW, COLOR_PAIR(lnColorPairId));
+    wattrset(m_pWINDOW, static_cast<uint32_t>(acStyle.format));
 }
 
 void Window::refresh()
 {
     do_refresh();
     doupdate();
+}
+
+Root* Window::root()
+{
+    if (m_pParent != nullptr)
+    {
+        return m_pParent->root();
+    }
+
+    return static_cast<Root*>(this);
 }
 
 void Window::do_refresh()
@@ -83,6 +136,8 @@ Root::Root() :
     keypad(m_pWINDOW, true);
     curs_set(0);
     refresh();
+
+    start_color();
 }
 
 Root::~Root()
@@ -93,6 +148,11 @@ Root::~Root()
 int Root::getkey() const
 {
     return getch();
+}
+
+ColorRegistry& Root::color_registry()
+{
+    return m_cColorRegistry;
 }
 
 // ******************************************************************************************
