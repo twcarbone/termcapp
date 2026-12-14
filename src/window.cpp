@@ -169,15 +169,21 @@ Row::Row(Window* apParent, const BBox& acBbox, std::vector<int> alColWidths) :
     }
 }
 
-void Row::put(size_t anIdx, const std::string& asText, size_t anY, size_t anX)
+Window* Row::cell(size_t anIdx)
+{
+    assert_cell_exists(anIdx);
+
+    return m_lChildren[anIdx];
+}
+
+void Row::assert_cell_exists(size_t anIdx)
 {
     if (anIdx > m_lChildren.size() - 1)
     {
-        throw std::logic_error("Row::put(): attempt to access cell index " + std::to_string(anIdx)
-                               + " that exceeds size (" + std::to_string(m_lChildren.size()) + ")");
+        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + ": attempt to access cell index "
+                               + std::to_string(anIdx) + " that exceeds size ("
+                               + std::to_string(m_lChildren.size()) + ")");
     }
-
-    m_lChildren[anIdx]->put(asText, anY, anX);
 }
 
 // ******************************************************************************************
@@ -192,14 +198,26 @@ Grid::Grid(Window* apParent, const BBox& acBbox, int alRows, std::vector<int> al
     }
 }
 
-void Grid::put(size_t anRow, size_t anCol, const std::string& asText, size_t anY, size_t anX)
+Row* Grid::row(size_t anRow)
+{
+    assert_row_exists(anRow);
+
+    return static_cast<Row*>(m_lChildren[anRow]);
+}
+
+Window* Grid::cell(size_t anRow, size_t anCol)
+{
+    assert_row_exists(anRow);
+
+    return row(anRow)->cell(anCol);
+}
+
+void Grid::assert_row_exists(size_t anRow)
 {
     if (anRow > m_lChildren.size() - 1)
     {
-        throw std::logic_error("Grid::put(): attempt to access row index " + std::to_string(anRow)
-                               + " that exceeds size (" + std::to_string(m_lChildren.size()) + ")");
+        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + ": attempt to access row index "
+                               + std::to_string(anRow) + " that exceeds size ("
+                               + std::to_string(m_lChildren.size()) + ")");
     }
-
-    Row* pRow = static_cast<Row*>(m_lChildren[anRow]);
-    pRow->put(anCol, asText, anY, anX);
 }

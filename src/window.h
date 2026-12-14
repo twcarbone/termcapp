@@ -107,7 +107,15 @@ public:
     Row(Window* parent, const BBox& bbox, std::vector<int> cols);
     virtual ~Row() = default;
 
-    void put(size_t idx, const std::string& text, size_t y, size_t x);
+    /**
+     *  ACCESSORS
+     *
+     *      cell(i)                 Access cell at index `i`.
+     */
+    Window* cell(size_t i);
+
+private:
+    void assert_cell_exists(size_t i);
 };
 
 class Grid : public Window
@@ -116,7 +124,17 @@ public:
     Grid(Window*, const BBox& bbox, int rows, std::vector<int> cols);
     virtual ~Grid() = default;
 
-    void put(size_t row, size_t col, const std::string& text, size_t y = 0, size_t x = 0);
+    /**
+     *  ACCESSORS
+     *
+     *      row(row)                Access row at index `row`.
+     *      cell(row, col)          Access cell at `row` and `col`.
+     */
+    Row* row(size_t row);
+    Window* cell(size_t row, size_t col);
+
+private:
+    void assert_row_exists(size_t row);
 };
 
 #endif  // WINDOW_H
