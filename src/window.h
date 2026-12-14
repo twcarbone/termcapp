@@ -58,6 +58,8 @@ public:
      *
      *      put             Write `text` at position `y` and `x` in this window.
      */
+    void put(int n, size_t y = 0, size_t x = 0);
+    void put(double n, size_t y = 0, size_t x = 0, const std::string& format = "%.6f");
     void put(const std::string& text, size_t y = 0, size_t x = 0);
 
     /**

@@ -72,6 +72,18 @@ void Window::put(const std::string& asText, size_t anY, size_t anX)
     }
 }
 
+void Window::put(int anNum, size_t anY, size_t anX)
+{
+    put(std::to_string(anNum), anY, anX);
+}
+
+void Window::put(double anNum, size_t anY, size_t anX, const std::string& asFormat)
+{
+    char buffer[50];
+    snprintf(buffer, sizeof(buffer), asFormat.c_str(), anNum);
+    put(std::string { buffer }, anY, anX);
+}
+
 void Window::set_style(Style acStyle)
 {
     m_cStyle = acStyle;
