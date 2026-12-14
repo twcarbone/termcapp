@@ -38,7 +38,46 @@ const BBox& Window::bbox() const
     return m_cBBox;
 }
 
-void Window::put(const std::string& asText, size_t anY, size_t anX)
+void Window::refresh()
+{
+    do_refresh();
+    doupdate();
+}
+
+Root* Window::root()
+{
+    if (m_pParent != nullptr)
+    {
+        return m_pParent->root();
+    }
+
+    return static_cast<Root*>(this);
+}
+
+void Window::do_refresh()
+{
+    wnoutrefresh(m_pWINDOW);
+
+    for (Window* pChild : m_lChildren)
+    {
+        pChild->do_refresh();
+    }
+}
+
+// ******************************************************************************************
+// Region
+
+Region::Region() :
+    Window()
+{
+}
+
+Region::Region(Window* apParent, const BBox& acBbox) :
+    Window(apParent, acBbox)
+{
+}
+
+void Region::put(const std::string& asText, size_t anY, size_t anX)
 {
     if (anX + asText.size() > static_cast<size_t>(m_cBBox.w))
     {
@@ -83,19 +122,19 @@ void Window::put(const std::string& asText, size_t anY, size_t anX)
     }
 }
 
-void Window::put(int anNum, size_t anY, size_t anX)
+void Region::put(int anNum, size_t anY, size_t anX)
 {
     put(std::to_string(anNum), anY, anX);
 }
 
-void Window::put(double anNum, size_t anY, size_t anX, const std::string& asFormat)
+void Region::put(double anNum, size_t anY, size_t anX, const std::string& asFormat)
 {
     char buffer[50];
     snprintf(buffer, sizeof(buffer), asFormat.c_str(), anNum);
     put(std::string { buffer }, anY, anX);
 }
 
-void Window::set_style(Style acStyle)
+void Region::set_style(Style acStyle)
 {
     m_cStyle = acStyle;
 
@@ -104,37 +143,11 @@ void Window::set_style(Style acStyle)
     wattrset(m_pWINDOW, static_cast<uint32_t>(acStyle.format));
 }
 
-void Window::refresh()
-{
-    do_refresh();
-    doupdate();
-}
-
-Root* Window::root()
-{
-    if (m_pParent != nullptr)
-    {
-        return m_pParent->root();
-    }
-
-    return static_cast<Root*>(this);
-}
-
-void Window::do_refresh()
-{
-    wnoutrefresh(m_pWINDOW);
-
-    for (Window* pChild : m_lChildren)
-    {
-        pChild->do_refresh();
-    }
-}
-
 // ******************************************************************************************
 // Root
 
 Root::Root() :
-    Window()
+    Region()
 {
     m_pWINDOW = initscr();
     m_pParent = nullptr;
@@ -175,16 +188,16 @@ Row::Row(Window* apParent, const BBox& acBbox, std::vector<int> alColWidths) :
     int maxx = 0;
     for (int lnWidth : alColWidths)
     {
-        [[maybe_unused]] Window* pWindow = new Window(this, { 1, lnWidth, 0, maxx });
+        [[maybe_unused]] Window* pWindow = new Region(this, { 1, lnWidth, 0, maxx });
         maxx += lnWidth;
     }
 }
 
-Window* Row::cell(size_t anIdx)
+Region* Row::cell(size_t anIdx)
 {
     assert_cell_exists(anIdx);
 
-    return m_lChildren[anIdx];
+    return static_cast<Region*>(m_lChildren[anIdx]);
 }
 
 void Row::assert_cell_exists(size_t anIdx)
@@ -216,7 +229,7 @@ Row* Grid::row(size_t anRow)
     return static_cast<Row*>(m_lChildren[anRow]);
 }
 
-Window* Grid::cell(size_t anRow, size_t anCol)
+Region* Grid::cell(size_t anRow, size_t anCol)
 {
     assert_row_exists(anRow);
 

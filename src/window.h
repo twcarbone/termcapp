@@ -37,44 +37,28 @@ struct BBox
 
 class Root;
 
+/**
+ *  SYNOPSIS
+ *
+ *      A Window is non-drawable screen area.
+ *
+ *  REFRESHING
+ *
+ *      refresh()       Mark this window and all child windows (recursively) for
+ *                      refreshing, then perform one redraw operation.
+ */
 class Window
 {
 public:
-    Window(Window* parent, const BBox& box);
-    ~Window();
+    virtual ~Window();
 
     const BBox& bbox() const;
 
-    /**
-     *  REFRESHING
-     *
-     *      refresh         Mark this window and all child windows (recursively) for
-     *                      refreshing, then perform one redraw operation.
-     */
     void refresh();
-
-    /**
-     *  WRITING TEXT
-     *
-     *      put(i, y, x)                Write `i` at `y`, `x` in this window.
-     *      put(d, y, x, format)        Write `d` at `y`, `x` in this window using `format`.
-     *      put(s, y, x)                Write `s` at `y`, `x` in this window.
-     */
-    void put(int i, size_t y = 0, size_t x = 0);
-    void put(double d, size_t y = 0, size_t x = 0, const std::string& format = "%.6f");
-    void put(const std::string& s, size_t y = 0, size_t x = 0);
-
-    /**
-     *  STYLING
-     *
-     *      set_style       Set this window's style. The color pair applies to all
-     *                      existing cells and future cell writes. Format and align
-     *                      applies only to future cell writes.
-     */
-    void set_style(Style style);
 
 protected:
     Window();
+    Window(Window* parent, const BBox& box);
 
     Root* root();
 
@@ -82,14 +66,48 @@ protected:
 
     WINDOW* m_pWINDOW;
     Window* m_pParent;
-    Style m_cStyle;
     BBox m_cBBox;
 
 private:
     void do_refresh();
 };
 
-class Root : public Window
+/**
+ *  SYNOPSIS
+ *
+ *      A Region is a drawable window.
+ *
+ *  WRITING TEXT
+ *
+ *      put(i, y, x)                Write `i` at `y`, `x` in this window.
+ *      put(d, y, x, format)        Write `d` at `y`, `x` in this window using `format`.
+ *      put(s, y, x)                Write `s` at `y`, `x` in this window.
+ *
+ *  STYLING
+ *
+ *      set_style       Set this window's style. The color pair applies to all
+ *                      existing cells and future cell writes. Format and align
+ *                      applies only to future cell writes.
+ */
+class Region : public Window
+{
+public:
+    Region(Window* parent, const BBox& box);
+    virtual ~Region() = default;
+
+    void put(int i, size_t y = 0, size_t x = 0);
+    void put(double d, size_t y = 0, size_t x = 0, const std::string& format = "%.6f");
+    void put(const std::string& s, size_t y = 0, size_t x = 0);
+
+    void set_style(Style style);
+
+protected:
+    Region();
+
+    Style m_cStyle;
+};
+
+class Root : public Region
 {
 public:
     Root();
@@ -103,37 +121,45 @@ private:
     ColorRegistry m_cColorRegistry;
 };
 
+/**
+ *  SYNOPSIS
+ *
+ *      A horizontal row of regions.
+ *
+ *  ACCESSORS
+ *
+ *      cell(i)         Access cell at index `i`.
+ */
 class Row : public Window
 {
 public:
     Row(Window* parent, const BBox& bbox, std::vector<int> cols);
     virtual ~Row() = default;
 
-    /**
-     *  ACCESSORS
-     *
-     *      cell(i)                 Access cell at index `i`.
-     */
-    Window* cell(size_t i);
+    Region* cell(size_t i);
 
 private:
     void assert_cell_exists(size_t i);
 };
 
+/**
+ *  SYNOPSIS
+ *
+ *      A grid of regions.
+ *
+ *  ACCESSORS
+ *
+ *      row(row)                Access row at index `row`.
+ *      cell(row, col)          Access cell at `row` and `col`.
+ */
 class Grid : public Window
 {
 public:
     Grid(Window*, const BBox& bbox, int rows, std::vector<int> cols);
     virtual ~Grid() = default;
 
-    /**
-     *  ACCESSORS
-     *
-     *      row(row)                Access row at index `row`.
-     *      cell(row, col)          Access cell at `row` and `col`.
-     */
     Row* row(size_t row);
-    Window* cell(size_t row, size_t col);
+    Region* cell(size_t row, size_t col);
 
 private:
     void assert_row_exists(size_t row);
