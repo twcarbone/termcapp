@@ -180,68 +180,56 @@ ColorRegistry& Root::color_registry()
 }
 
 // ******************************************************************************************
-// Row
-
-Row::Row(Window* apParent, const BBox& acBbox, std::vector<int> alColWidths) :
-    Window(apParent, acBbox)
-{
-    int maxx = 0;
-    for (int lnWidth : alColWidths)
-    {
-        [[maybe_unused]] Window* pWindow = new Region(this, { 1, lnWidth, 0, maxx });
-        maxx += lnWidth;
-    }
-}
-
-Region* Row::cell(size_t anIdx)
-{
-    assert_cell_exists(anIdx);
-
-    return static_cast<Region*>(m_lChildren[anIdx]);
-}
-
-void Row::assert_cell_exists(size_t anIdx)
-{
-    if (anIdx > m_lChildren.size() - 1)
-    {
-        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + " - attempt to access cell index "
-                               + std::to_string(anIdx) + " that exceeds size ("
-                               + std::to_string(m_lChildren.size()) + ")");
-    }
-}
-
-// ******************************************************************************************
 // Grid
 
-Grid::Grid(Window* apParent, const BBox& acBbox, int alRows, std::vector<int> alColWidths) :
-    Window(apParent, acBbox)
+Grid::Grid(Window* apParent, const BBox& acBbox, size_t anRows, std::vector<int> alColWidths) :
+    Window(apParent, acBbox),
+    m_nRows { anRows },
+    m_nCols { alColWidths.size() }
 {
-    for (int i = 0; i < alRows; i++)
+    for (int row_i = 0; row_i < static_cast<int>(anRows); row_i++)
     {
-        [[maybe_unused]] Window* pWin = new Row(this, { 1, acBbox.w, i, 0 }, alColWidths);
+        int maxx = 0;
+        for (int lnWidth : alColWidths)
+        {
+            [[maybe_unused]] Window* pWindow = new Region(this, { 1, lnWidth, row_i, maxx });
+            maxx += lnWidth;
+        }
     }
-}
-
-Row* Grid::row(size_t anRow)
-{
-    assert_row_exists(anRow);
-
-    return static_cast<Row*>(m_lChildren[anRow]);
 }
 
 Region* Grid::cell(size_t anRow, size_t anCol)
 {
     assert_row_exists(anRow);
+    assert_col_exists(anCol);
 
-    return row(anRow)->cell(anCol);
+    //      { 0, 1, 2, 3, 4, 5, 6, 7, 8 }
+    // row:   0        1        2
+    // col:   0  1  2  0  1  2  0  1  2
+    //                       ^             => cell(1, 2)
+    //
+    //                                     i = (row * cols) + col
+    //                                     5 = (1   * 3   ) + 2
+
+    return static_cast<Region*>(m_lChildren[anRow * m_nCols + anCol]);
 }
 
 void Grid::assert_row_exists(size_t anRow)
 {
-    if (anRow > m_lChildren.size() - 1)
+    if (anRow > m_nRows - 1)
     {
         throw std::logic_error(std::string(__PRETTY_FUNCTION__) + " - attempt to access row index "
-                               + std::to_string(anRow) + " that exceeds size ("
-                               + std::to_string(m_lChildren.size()) + ")");
+                               + std::to_string(anRow) + " that exceeds size (" + std::to_string(m_nRows)
+                               + ")");
+    }
+}
+
+void Grid::assert_col_exists(size_t anCol)
+{
+    if (anCol > m_nCols - 1)
+    {
+        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + " - attempt to access column index "
+                               + std::to_string(anCol) + " that exceeds size (" + std::to_string(m_nCols)
+                               + ")");
     }
 }

@@ -124,45 +124,26 @@ private:
 /**
  *  SYNOPSIS
  *
- *      A horizontal row of regions.
- *
- *  ACCESSORS
- *
- *      cell(i)         Access cell at index `i`.
- */
-class Row : public Window
-{
-public:
-    Row(Window* parent, const BBox& bbox, std::vector<int> cols);
-    virtual ~Row() = default;
-
-    Region* cell(size_t i);
-
-private:
-    void assert_cell_exists(size_t i);
-};
-
-/**
- *  SYNOPSIS
- *
  *      A grid of regions.
  *
  *  ACCESSORS
  *
- *      row(row)                Access row at index `row`.
- *      cell(row, col)          Access cell at `row` and `col`.
+ *      cell(row, col)          Access cell at 0-based row and column indices.
  */
 class Grid : public Window
 {
 public:
-    Grid(Window*, const BBox& bbox, int rows, std::vector<int> cols);
+    Grid(Window*, const BBox& bbox, size_t rows, std::vector<int> cols);
     virtual ~Grid() = default;
 
-    Row* row(size_t row);
     Region* cell(size_t row, size_t col);
 
 private:
-    void assert_row_exists(size_t row);
+    void assert_row_exists(size_t row_i);
+    void assert_col_exists(size_t col_i);
+
+    size_t m_nRows;
+    size_t m_nCols;
 };
 
 #endif  // WINDOW_H
