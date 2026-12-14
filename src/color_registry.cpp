@@ -20,9 +20,6 @@ ColorRegistry::ColorRegistry() :
         // clang-format on
     }
 {
-    // TODO: Ensure next color and pair IDs align with COLORS and COLOR_PAIRS.
-    // TODO: Ensure creating a new color does not exceed COLORS.
-    // TODO: Ensure creating a new color pair does not exceed COLOR_PAIRS.
 }
 
 short ColorRegistry::get_color_pair(ColorPair acPair)
@@ -35,6 +32,12 @@ short ColorRegistry::get_color_pair(ColorPair acPair)
     }
 
     const short pair_id = m_nNextPairId++;
+
+    if (pair_id >= COLOR_PAIRS)
+    {
+        throw std::runtime_error(std::string { __PRETTY_FUNCTION__ }
+                                 + ": attempt to create color pair that exceeds COLOR_PAIRS");
+    }
 
     const short foreground_id = find_or_create_color(acPair.foreground);
     const short background_id = find_or_create_color(acPair.background);
@@ -55,6 +58,12 @@ short ColorRegistry::find_or_create_color(Color acColor)
     }
 
     const short id = m_nNextColorId++;
+
+    if (id >= COLORS)
+    {
+        throw std::runtime_error(std::string { __PRETTY_FUNCTION__ }
+                                 + ": attempt to create color that exceeds COLORS");
+    }
 
     const short r_intensity = (acColor.red * 1000) / 255;
     const short g_intensity = (acColor.green * 1000) / 255;

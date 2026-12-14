@@ -126,8 +126,6 @@ Root::Root() :
     refresh();
 
     start_color();
-
-    // TODO: Check/warn if can_change_color() returns ERR.
 }
 
 Root::~Root()
