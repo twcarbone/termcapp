@@ -40,10 +40,21 @@ const BBox& Window::bbox() const
 
 void Window::put(const std::string& asText, size_t anY, size_t anX)
 {
-    if (asText.size() > static_cast<size_t>(m_cBBox.w))
+    if (anX + asText.size() > static_cast<size_t>(m_cBBox.w))
     {
-        throw std::logic_error("Window::put(): text len (" + std::to_string(asText.size())
-                               + ") exceeds window width (" + std::to_string(m_cBBox.w) + ")");
+        // 0123456789
+        //      long text      start + strlen > width
+        //                  => 5     + 9      > 10
+        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + " - text '" + asText + "' len ("
+                               + std::to_string(asText.size()) + ") exceeds window width ("
+                               + std::to_string(m_cBBox.w) + ")");
+    }
+
+    if (anY >= static_cast<size_t>(m_cBBox.h))
+    {
+        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + " - text '" + asText + "' y pos ("
+                               + std::to_string(anY) + ") exceeds window height (" + std::to_string(m_cBBox.h)
+                               + ")");
     }
 
     switch (m_cStyle.align)
@@ -180,7 +191,7 @@ void Row::assert_cell_exists(size_t anIdx)
 {
     if (anIdx > m_lChildren.size() - 1)
     {
-        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + ": attempt to access cell index "
+        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + " - attempt to access cell index "
                                + std::to_string(anIdx) + " that exceeds size ("
                                + std::to_string(m_lChildren.size()) + ")");
     }
@@ -216,7 +227,7 @@ void Grid::assert_row_exists(size_t anRow)
 {
     if (anRow > m_lChildren.size() - 1)
     {
-        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + ": attempt to access row index "
+        throw std::logic_error(std::string(__PRETTY_FUNCTION__) + " - attempt to access row index "
                                + std::to_string(anRow) + " that exceeds size ("
                                + std::to_string(m_lChildren.size()) + ")");
     }
