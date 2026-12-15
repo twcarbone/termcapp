@@ -214,6 +214,22 @@ Region* Grid::cell(size_t anRow, size_t anCol)
     return static_cast<Region*>(m_lChildren[anRow * m_nCols + anCol]);
 }
 
+void Grid::set_row_style(size_t anRow, Style acStyle)
+{
+    for (size_t col_i = 0; col_i < m_nCols; col_i++)
+    {
+        cell(anRow, col_i)->set_style(acStyle);
+    }
+}
+
+void Grid::set_col_style(size_t anCol, Style acStyle)
+{
+    for (size_t row_i = 0; row_i < m_nCols; row_i++)
+    {
+        cell(row_i, anCol)->set_style(acStyle);
+    }
+}
+
 void Grid::assert_row_exists(size_t anRow)
 {
     if (anRow > m_nRows - 1)

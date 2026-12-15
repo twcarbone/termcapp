@@ -138,6 +138,9 @@ public:
 
     Region* cell(size_t row, size_t col);
 
+    void set_row_style(size_t row_i, Style style);
+    void set_col_style(size_t col_i, Style style);
+
 private:
     void assert_row_exists(size_t row_i);
     void assert_col_exists(size_t col_i);
